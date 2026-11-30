@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { CatalogueOperationPending, readCatalogueOperation } from '../catalogue-operation.js';
 import { Building2, ChevronDown, Globe, Layers, MapPin, type LucideIcon } from 'lucide-react';
 import { Button, EmptyState, Notice, Pagination, Panel } from '../components/UI';
 import { CataloguePricePreview } from './CataloguePricePreview';
@@ -336,7 +337,7 @@ export function CataloguePage({csrfToken,fxRevision=0,canSyncIpayCatalogue=false
           'Manual sync is unavailable with your current catalogue access.');
         return;
       }
-      const result=await response.json();
+      const result=await readCatalogueOperation(response);
       if(!response.ok || result.persisted!==true)throw new Error();
       const catalogue = `Saved ${result.products} products to PostgreSQL (${result.inserted} new, ${result.unchanged} unchanged).`;
       const layer1 = result.layer1===null ? ' Layer 1 refresh is pending.' : result.layer1
@@ -350,7 +351,11 @@ export function CataloguePage({csrfToken,fxRevision=0,canSyncIpayCatalogue=false
         : '';
       setSyncMessage(catalogue+layer1+progress);
       discoveryProviders.restart();discoveries.restart();
-    } catch {setSyncMessage('Sync failed. Saved products remain available.');}
+    } catch(error) {
+      setSyncMessage(error instanceof CatalogueOperationPending
+        ? 'The sync was queued. Check the catalogue again after the job finishes.'
+        : 'Sync failed. Saved products remain available.');
+    }
     finally {setSyncing(null);}
   }
   const [country,setCountry] = useState('');
