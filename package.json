@@ -5,8 +5,12 @@
   "type": "module",
   "description": "NukhbaPay Staff Management & Operations Portal Frontend (React 19 + TypeScript + Vite)",
   "scripts": {
+    "test:kiosk-transfer": "node --experimental-strip-types --test scripts/transfer-journey.test.mjs",
+    "test:kiosk-transfer:browser": "node scripts/test-transfer-browser.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:staff": "vite build --mode staff",
+    "build:kiosk": "vite build --mode kiosk",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

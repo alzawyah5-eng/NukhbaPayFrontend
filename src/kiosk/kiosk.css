@@ -43,6 +43,43 @@
   height: 100%;
 }
 
+.kiosk-remittance {
+  width: min(44rem, calc(100% - 2rem));
+  margin: 2rem auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #fff;
+  border: 1px solid var(--kiosk-border);
+  border-radius: 1.25rem;
+}
+
+.kiosk-remittance header, .kiosk-remittance dl div, .kiosk-remittance-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.kiosk-remittance header img { width: 10rem; height: auto; }
+.kiosk-remittance form, .kiosk-remittance label { display: grid; gap: .5rem; }
+.kiosk-remittance form { margin-top: 1rem; gap: 1rem; }
+.kiosk-remittance-mode { color: var(--kiosk-purple); font-weight: 700; }
+.kiosk-remittance-reference { overflow-wrap: anywhere; }
+.kiosk-remittance input, .kiosk-remittance select, .kiosk-remittance button, .kiosk-remittance-actions a {
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  color: inherit;
+  background: #faf8fc;
+  border: 1px solid var(--kiosk-border);
+  border-radius: .6rem;
+  font: inherit;
+}
+.kiosk-remittance button, .kiosk-remittance-actions a { cursor: pointer; }
+.kiosk-remittance button:disabled { opacity: .65; cursor: wait; }
+.kiosk-remittance .kiosk-remittance-primary { background: var(--kiosk-purple); color: white; }
+.kiosk-remittance dl div { padding: .6rem 0; border-bottom: 1px solid var(--kiosk-border); }
+.kiosk-remittance dd { margin: 0; font-weight: 700; }
+
 .kiosk-page--contrast .kiosk-stage {
   filter: contrast(1.35);
 }

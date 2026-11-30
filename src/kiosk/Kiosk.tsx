@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { KioskStage, type Screen } from './KioskStage';
+const RemittanceFlow = lazy(() => import('./RemittanceFlow').then(module => ({ default: module.RemittanceFlow })));
 import { layoutOnly, nextLayout, walkthroughs } from './kioskFlows';
 import { giftGroups, searchDesign, searchPageSize, type GiftGroup } from './kioskSearch';
 import design from './design.json';
@@ -57,7 +58,8 @@ export default function Kiosk() {
   const query = new URLSearchParams(window.location.search);
   const gallery = query.get('preview') === '1';
   const requestedScreen = query.get('screen') ?? '';
-  const [screen, setScreen] = useState<Screen>(() => gallery && isScreen(requestedScreen) ? requestedScreen : 'home');
+  const [screen, setScreen] = useState<Screen>(() => gallery && requestedScreen.startsWith('mt_') ? 'transfer' : gallery && isScreen(requestedScreen) ? requestedScreen :
+    ['1','verification-failed'].includes(query.get('transfer') ?? '') ? 'transfer' : 'home');
   const [returnTo, setReturnTo] = useState<Screen>('home');
   const [timeoutReturn, setTimeoutReturn] = useState<Screen>('home');
   const [sessionActive, setSessionActive] = useState(false);
@@ -103,7 +105,7 @@ export default function Kiosk() {
   }, [notice]);
 
   useEffect(() => {
-    if (gallery || !sessionActive || screen === 'welcome' || screen === 'timeout') return;
+    if (gallery || !sessionActive || screen === 'welcome' || screen === 'timeout' || screen === 'transfer') return;
     let idleTimer: number;
     function restartIdleTimer() {
       window.clearTimeout(idleTimer);
@@ -237,6 +239,10 @@ export default function Kiosk() {
     if (!gallery && screen === 'cash' && target === 'cash_issue') target = 'help';
     if (!gallery && target === 'status' && screen === 'track_verify') {
       setNotice('Transaction status requires a connected receipt verification service.');
+      return;
+    }
+    if (!gallery && (target === 'transfer' || target === 'transfer_check')) {
+      setScreen('transfer');
       return;
     }
     if (!gallery && layoutOnly.has(target)) {
@@ -430,7 +436,7 @@ export default function Kiosk() {
   const next = nextLayout[screen];
 
   return <main className={`kiosk-page${contrast ? ' kiosk-page--contrast' : ''}`} aria-label="NukhbaPay Kiosk">
-    {gallery && <div className="kiosk-gallery">
+    {gallery && screen !== 'transfer' && <div className="kiosk-gallery">
       <span className="kiosk-gallery-caption">Design walkthrough · Payments and device actions are disabled</span>
       <label htmlFor="kiosk-flow">Journey</label>
       <select id="kiosk-flow" value="" onChange={event => {
@@ -449,7 +455,10 @@ export default function Kiosk() {
       <button type="button" onClick={() => reset('home')}>Restart walkthrough</button>
       <a href="/kiosk">Back to kiosk</a>
     </div>}
-    <div className="kiosk-stage" lang={screen === 'arabic' ? 'ar' : 'en'}>
+    {screen==='transfer' ? <Suspense fallback={<p role="status">Loading money transfer…</p>}><RemittanceFlow preview={gallery} initialScreen={requestedScreen} onExit={()=>{
+      if (location.search) history.replaceState(null,'','/kiosk');
+      reset('home');
+    }}/></Suspense> : <div className="kiosk-stage" lang={screen === 'arabic' ? 'ar' : 'en'}>
       <KioskStage key={screen} screen={screen} values={stageValues} order={order}
         countryPage={{ items: slot, index: countryPage, pages: countryPages, count: countries.length, query: countryQuery, continent, highlighted }}
         giftArtwork={design.brands[giftLogos[giftBrand]]} giftBrand={giftBrand} operator={operator}
@@ -463,7 +472,7 @@ export default function Kiosk() {
           ...(isDenominationScreen(screen) ? ['amount:' + amounts[screen] / 100] : []), 'esim:' + plan,
           'delivery:' + receipt, ...(contrast ? ['access:contrast'] : [])]}
         previewScreens={gallery} timeoutSeconds={secondsRemaining} onNavigate={navigate} onAction={act} />
-    </div>
+    </div>}
     {notice && <div className="kiosk-notice" role="status">
       <span>{notice}</span><button type="button" aria-label="Dismiss message" onClick={() => setNotice('')}>×</button>
     </div>}

@@ -1,0 +1,17 @@
+{
+  "archive": "NukhbaPay_Kiosk_Design (2).zip",
+  "sha256": "fde9de7e50a9b4642acfd533a25e25820597ae2f8c8ce925d1cbd6b697efbe43",
+  "screens": 63,
+  "images": [
+    "mt-image-11d280ffb0c652d0.png",
+    "mt-image-3bc52a4aac7c6c68.svg",
+    "mt-image-5a0acf5759f6b24f.svg",
+    "mt-image-89e851c0d541d816.svg",
+    "mt-image-91185efa1a9b52cd.svg",
+    "mt-image-c3bd5e08ddc5f6db.svg",
+    "mt-image-c8be1e7208798a4a.svg",
+    "mt-image-d94f2d189fd11df0.svg",
+    "mt-image-dd3a9510a20653fc.svg"
+  ],
+  "importedAs": "INERT_REACT_VECTOR_DATA"
+}

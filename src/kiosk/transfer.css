@@ -1,0 +1,27 @@
+.transfer-flow { width: 100%; align-self: stretch; }
+.transfer-mode { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .65rem 1.25rem; padding: .65rem 1rem; color: #5b2c91; background: #fff; font-size: .8rem; border-bottom: 1px solid #e6e1ec; }
+.transfer-mode a { color: #5b2c91; text-underline-offset: .2em; }
+.transfer-mode label { display: flex; align-items: center; gap: .5rem; }
+.transfer-mode select { width: min(21rem, 54vw); }
+.transfer-mode select, .transfer-mode button, .transfer-feedback button, .transfer-outcomes button { padding: .5rem .75rem; border: 1px solid #e6e1ec; border-radius: .55rem; font: inherit; color: #5b2c91; background: #fff; }
+.transfer-mode button, .transfer-feedback button, .transfer-outcomes button { cursor: pointer; }
+.transfer-stage { width: min(100%, calc((100dvh - 52px) * 4 / 3)); max-width: 1440px; margin: 0 auto; aspect-ratio: 4 / 3; }
+.transfer-stage > svg { display: block; width: 100%; height: 100%; }
+.transfer-stage [role="button"] { cursor: pointer; outline: none; }
+.transfer-stage [role="button"]:focus-visible > rect { stroke: #18865c; stroke-width: 4px; }
+.transfer-stage [role="button"]:hover > rect { filter: brightness(.98); }
+.transfer-stage [aria-disabled="true"] { cursor: wait; opacity: .6; }
+.transfer-stage [role="button"]:focus-visible { outline: 3px solid #18865c; outline-offset: 3px; }
+.transfer-feedback { position: fixed; z-index: 20; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 1rem; width: min(46rem, calc(100% - 2rem)); padding: 1rem; border: 1px solid #d9cce9; border-radius: .9rem; color: #3f1d68; background: #fff; box-shadow: 0 8px 35px #241c3020; font-size: .95rem; }
+.transfer-outcomes, .transfer-identity-status { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .65rem; padding: 1rem; border-top: 1px solid #e6e1ec; font-size: .8rem; color: #6c6478; background: #fff; }
+.transfer-editor { width: min(32rem, calc(100vw - 3rem)); padding: 1.5rem; border: 1px solid #e6e1ec; border-radius: 1rem; color: #241c30; font-family: 'Kiosk Open Sans', Arial, sans-serif; }
+.transfer-editor::backdrop { background: #241c3066; }
+.transfer-editor form, .transfer-editor label { display: grid; gap: .75rem; }
+.transfer-editor h2, .transfer-editor p { margin: 0; }
+.transfer-editor p { color: #6c6478; }
+.transfer-editor input { width: 100%; box-sizing: border-box; padding: .8rem; border: 1px solid #d8cbe8; border-radius: .5rem; font: inherit; }
+.transfer-editor form > div { display: flex; justify-content: flex-end; gap: .75rem; }
+.transfer-editor button { min-height: 44px; padding: .6rem 1rem; border: 1px solid #5b2c91; border-radius: .5rem; color: #5b2c91; background: #fff; font: inherit; cursor: pointer; }
+.transfer-editor button[type="submit"] { color: #fff; background: #5b2c91; }
+.transfer-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 680px) { .transfer-stage { width: 100%; min-width: 600px; } .transfer-flow { overflow-x: auto; } .transfer-mode { justify-content: flex-start; } .transfer-feedback { font-size: .8rem; } }
